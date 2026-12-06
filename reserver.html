@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver — Les Sorbiers, gîte dans les Hautes-Vosges</title>
+<meta name="description" content="Choisissez vos dates et envoyez une demande de réservation pour La Ferme ou La Cabane des Sorbiers. Réponse sous 24 h, sans paiement en ligne.">
+<meta property="og:title" content="Réserver — Les Sorbiers, gîte dans les Hautes-Vosges">
+<meta property="og:description" content="Choisissez vos dates et envoyez une demande de réservation pour La Ferme ou La Cabane des Sorbiers. Réponse sous 24 h, sans paiement en ligne.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1753143396657-1de109c3ab8c?auto=format&fit=crop&w=1200&q=78">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='19' r='6' fill='%23C99A6B'/%3E%3Ccircle cx='21' cy='21' r='6' fill='%23C99A6B' opacity='.8'/%3E%3Ccircle cx='16' cy='10' r='6' fill='%23C99A6B' opacity='.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap top">
+  <nav aria-label="Navigation principale"><a href="la-ferme.html">La Ferme</a><a href="la-cabane.html">La Cabane</a><a href="alentours.html">Alentours</a></nav>
+  <a class="logo" href="index.html">Les Sorbiers</a>
+  <a class="cta lnk" href="reserver.html" aria-current="page">Demander des dates</a>
+  <button class="burger" aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
+</header>
+<main>
+
+<section class="wrap" style="padding-block:40px 30px">
+  <h1 class="d" style="font-size:58px;margin:0">Demander vos dates</h1>
+  <p class="soft" style="max-width:640px;margin:14px 0 0">Choisissez le logement, puis cliquez sur votre jour d'arrivée et votre jour de départ. Votre demande nous arrive directement ; nous la confirmons par e-mail sous 24 h. Aucun paiement en ligne.</p>
+  <p class="note" id="demo-note" hidden style="margin-top:10px">Mode démonstration : les dates occupées sont des exemples et aucune demande n'est envoyée.</p>
+</section>
+
+<section class="wrap booking" style="padding-bottom:110px">
+  <div>
+    <div class="tabs" role="group" aria-label="Logement">
+      <button type="button" data-lg="ferme" aria-pressed="true">La Ferme · 6 pers.</button>
+      <button type="button" data-lg="cabane" aria-pressed="false">La Cabane · 2 pers.</button>
+    </div>
+    <div class="cal-head">
+      <button type="button" id="prev" aria-label="Mois précédents">←</button>
+      <span class="soft" id="cal-status" aria-live="polite">Chargement des disponibilités…</span>
+      <button type="button" id="next" aria-label="Mois suivants">→</button>
+    </div>
+    <div class="months" id="months"></div>
+    <div class="legend-cal"><span>Libre</span><span class="l-busy">Déjà réservé</span><span class="l-sel">Votre séjour</span></div>
+  </div>
+
+  <div>
+    <div class="summary" id="summary">
+      <p class="d" style="font-size:28px;margin:0 0 10px" id="sum-title">La Ferme</p>
+      <div class="row"><span class="soft">Arrivée</span><span id="sum-in">—</span></div>
+      <div class="row"><span class="soft">Départ</span><span id="sum-out">—</span></div>
+      <div class="row"><span class="soft" id="sum-nights-l">Nuits</span><span id="sum-nights">—</span></div>
+      <div class="row"><span class="soft">Ménage</span><span id="sum-clean">—</span></div>
+      <div class="row total"><span>Total estimé</span><span id="sum-total">—</span></div>
+      <p class="note" style="margin:10px 0 0">Taxe de séjour en sus, réglée sur place.</p>
+    </div>
+
+    <form class="form" id="booking-form" novalidate style="margin-top:30px">
+      <input type="hidden" name="logement" value="ferme">
+      <label>Arrivée<input class="f" type="date" name="arrivee" required></label>
+      <label>Départ<input class="f" type="date" name="depart" required></label>
+      <label>Voyageurs<input class="f" type="number" name="voyageurs" min="1" max="6" value="2" required></label>
+      <label>Téléphone<input class="f" type="tel" name="telephone" autocomplete="tel"></label>
+      <label class="full">Nom et prénom<input class="f" type="text" name="nom" autocomplete="name" required></label>
+      <label class="full">E-mail<input class="f" type="email" name="email" autocomplete="email" required></label>
+      <label class="full">Un mot pour nous (heure d'arrivée, chien, questions…)<textarea class="f" name="message" rows="3"></textarea></label>
+      <input type="text" name="site_web" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+      <p class="err full" id="err" role="alert"></p>
+      <button class="btn full" id="send">Envoyer ma demande</button>
+    </form>
+    <div class="msg" id="ok" hidden role="status">
+      <p class="d" style="font-size:26px;margin:0 0 6px">Merci, c'est bien reçu.</p>
+      <p class="soft" style="margin:0" id="ok-text">Nous vous répondons sous 24 h pour confirmer votre séjour.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <p class="d" style="font-size:24px;color:var(--ink)">Les Sorbiers</p>
+      <p>Gîte de lisière · Hameau du Haut-Feing, Hautes-Vosges</p>
+      <p>Lieu fictif — site d'exemple réalisé par Katerina Myshkin</p>
+    </div>
+    <div>
+      <p><a href="la-ferme.html">La Ferme</a></p>
+      <p><a href="la-cabane.html">La Cabane</a></p>
+      <p><a href="alentours.html">Alentours</a></p>
+      <p><a href="reserver.html">Réserver</a></p>
+    </div>
+    <div>
+      <p>contact@lessorbiers.fr</p>
+      <p>+33 3 00 00 00 00</p>
+      <p>Photos : Unsplash</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/booking.js"></script>
+</body>
+</html>

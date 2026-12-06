@@ -1,0 +1,66 @@
+# Les Sorbiers — site d'exemple pour un gîte
+
+Site vitrine de plusieurs pages pour un gîte **fictif** dans les Hautes-Vosges : *Les Sorbiers*, une ferme pour 6 personnes et une cabane pour 2.
+Réalisé par **Katerina Myshkin** pour son portfolio. Il montre une formule « site + réservations » sans abonnement : les demandes arrivent directement dans un tableau Google Sheets que le propriétaire gère à la main.
+
+## Pages
+
+| Fichier | Contenu |
+|---|---|
+| `index.html` | Accueil : trois photos du lieu, phrase d'intro, barre de réservation rapide, logements, alentours |
+| `la-ferme.html` | La Ferme : photos, description, équipements, prix |
+| `la-cabane.html` | La Cabane : photos, description, équipements, prix |
+| `alentours.html` | Balades depuis le gîte, accès, village |
+| `reserver.html` | Calendrier des disponibilités, estimation du prix, formulaire de demande |
+
+Tout est en HTML, CSS et JavaScript simples : aucun outil à installer, le site fonctionne tel quel sur GitHub Pages.
+
+- `assets/style.css` : le style (couleurs en haut du fichier)
+- `assets/config.js` : **les réglages du client** — prix, ménage, capacité, séjour minimum, adresse du script Google
+- `assets/booking.js` : calendrier et envoi de la demande
+- `google-apps-script/Code.gs` : le script à coller dans Google Sheets
+
+## Réservations avec Google Sheets
+
+Le principe : le visiteur choisit ses dates et envoie une **demande**, sans paiement. La demande s'ajoute comme une ligne dans le tableau du propriétaire, qui reçoit un e-mail. Il confirme ou refuse en changeant **une seule case** (« Statut »). Le client reçoit alors automatiquement un e-mail, et les dates confirmées apparaissent comme réservées sur le site.
+
+Tant que l'adresse du script n'est pas renseignée, le site fonctionne en **mode démonstration** : le calendrier affiche des dates d'exemple et rien n'est envoyé.
+
+### Installation (environ 10 minutes, une seule fois)
+
+1. **Créer le tableau** : sur Google Drive, nouveau Google Sheets, par exemple « Réservations Les Sorbiers ».
+2. **Coller le script** : dans le tableau, menu *Extensions → Apps Script*. Effacer le contenu, coller tout le fichier `google-apps-script/Code.gs`, puis modifier `PROPRIETAIRE_EMAIL` en haut. Enregistrer.
+3. **Préparer le tableau** : en haut de l'éditeur, choisir la fonction `installer` puis cliquer sur *Exécuter*. Google demande d'autoriser le script (c'est votre propre script) : *Autoriser*. La feuille « Demandes » apparaît avec ses colonnes, la liste déroulante des statuts et les couleurs.
+4. **Publier le script** : *Déployer → Nouveau déploiement → Type : Application web*.
+   - Exécuter en tant que : **Moi**
+   - Qui a accès : **Tout le monde**
+   - *Déployer*, puis copier l'**URL de l'application web** (elle se termine par `/exec`).
+5. **Relier le site** : dans `assets/config.js`, coller cette URL entre les guillemets de `scriptUrl: ''`. Enregistrer et publier sur GitHub.
+
+Pour tester : envoyer une demande depuis `reserver.html`. Une ligne « Nouvelle » apparaît dans le tableau et un e-mail arrive.
+
+> Si vous modifiez le script plus tard : *Déployer → Gérer les déploiements → modifier → Nouvelle version*. L'URL ne change pas.
+
+### Gérer les demandes au quotidien
+
+| Statut | Ce qui se passe |
+|---|---|
+| **Nouvelle** | Demande reçue. Le propriétaire a reçu un e-mail (il peut répondre directement au client). |
+| **Confirmée** | Le client reçoit un e-mail de confirmation, les dates deviennent « réservées » sur le site. |
+| **Refusée** | Le client reçoit un e-mail poli, les dates restent libres. |
+| **Bloquée** | Pour fermer des dates à la main (travaux, séjour privé, réservation prise par téléphone) : ajouter une ligne avec le logement, les dates et ce statut. |
+
+Chaque e-mail n'est envoyé qu'une fois (colonne « E-mail envoyé »). Les réservations venant d'ailleurs (Booking, téléphone) s'ajoutent simplement en ligne « Bloquée ».
+
+**Limites, à dire au client** : pas de paiement en ligne et pas de synchronisation automatique avec Booking ou Airbnb. Deux personnes peuvent demander les mêmes dates avant que le propriétaire ne confirme : c'est lui qui choisit. Google limite l'envoi à environ 100 e-mails par jour avec un compte gratuit, ce qui suffit largement pour un gîte.
+
+## Photos
+
+Toutes les photos viennent d'[Unsplash](https://unsplash.com) (licence Unsplash, gratuite, sans attribution obligatoire ; les auteurs sont tout de même crédités sur chaque image) :
+Kristen Plastique, Fabien TWB, Margo Evardson, Casper van Battum, Miikka Luotio, Niki Clark, Frederick Shaw, Clay Banks, Sven Brandsma, Dennis Zhang, Stijn te Strake, Jacob Padilla.
+
+Pour un vrai client : remplacer les adresses des images par ses propres photos (dossier `assets/photos/`).
+
+## Typographie
+
+Libre Caslon Display (titres), Libre Caslon Text italique (légendes), Familjen Grotesk (texte) — Google Fonts.
