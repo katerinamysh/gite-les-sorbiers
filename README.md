@@ -63,4 +63,4 @@ Pour un vrai client : remplacer les adresses des images par ses propres photos (
 
 ## Typographie
 
-Libre Caslon Display (titres), Libre Caslon Text italique (légendes), Familjen Grotesk (texte) — Google Fonts.
+Basteleur Moonlight pour les titres principaux (H1, H2) — police libre de Keussel, fonderie Velvetyne, licence SIL OFL, fichiers dans `assets/fonts/`. Libre Caslon Display (autres titres), Libre Caslon Text italique (légendes) et Familjen Grotesk (texte) — Google Fonts.

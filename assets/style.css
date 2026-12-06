@@ -1,6 +1,15 @@
 /* Les Sorbiers — gîte de lisière (site d'exemple)
    Piste « Triptyque » : vert forêt profond, lin, bois blond.
-   Titres Libre Caslon Display, légendes Libre Caslon Text italique, texte Familjen Grotesk. */
+   Titres H1/H2 Basteleur Moonlight (Velvetyne, licence OFL, hébergée dans assets/fonts),
+   autres titres Libre Caslon Display, légendes Libre Caslon Text italique, texte Familjen Grotesk. */
+
+@font-face{
+  font-family:'Basteleur';
+  src:url('fonts/basteleur-moonlight.woff2') format('woff2'),url('fonts/basteleur-moonlight.woff') format('woff');
+  font-weight:300;
+  font-style:normal;
+  font-display:swap;
+}
 
 :root{
   --bg:#1A211D;
@@ -23,6 +32,7 @@ input,select,textarea,button{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .d{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.005em}
+h1,h2,h1.d,h2.d{font-family:'Basteleur','Libre Caslon Display',Georgia,serif;font-weight:300;line-height:1.08;letter-spacing:0}
 .it{font-family:'Libre Caslon Text',Georgia,serif;font-style:italic}
 .soft{color:var(--soft)}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:40px}
