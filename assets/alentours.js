@@ -124,6 +124,6 @@
     const home2 = L.marker(HOME, { icon: homeIcon, title: 'Les Sorbiers' }).addTo(m2);
     home2.bindPopup('<div class="pop"><div class="pb"><h3>Les Sorbiers</h3><p style="margin:0">12 chemin du Haut-Feing. Parking devant la grange.</p></div></div>');
     home2.bindTooltip('Les Sorbiers', { permanent: true, direction: 'right', offset: [26, 0], className: 'label-home' });
-    m2.fitBounds(road.getBounds().extend(HOME).pad(0.12));
+    m2.fitBounds(road.getBounds().extend(HOME), { paddingTopLeft: [40, 40], paddingBottomRight: [130, 40] });
   }
 }

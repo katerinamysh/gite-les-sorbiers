@@ -194,7 +194,10 @@ html{scroll-padding-top:20px}
 .route{transition:opacity .3s}
 
 /* Accès */
-.access{display:grid;grid-template-columns:5fr 7fr;gap:50px;align-items:start}
+.access{display:grid;grid-template-columns:5fr 7fr;gap:50px;align-items:center}
+.address{max-width:520px;margin:64px auto 0;padding-top:48px;border-top:1px solid var(--line);text-align:center}
+.address h3{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:28px;margin:0 0 10px}
+.address p{margin:0 0 22px}
 .step{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
 .step:last-child{border-bottom:0;margin-bottom:0}
 .step h3{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:24px;margin:0 0 6px}
