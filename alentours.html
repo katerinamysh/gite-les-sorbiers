@@ -3,37 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alentours — Les Sorbiers, Hautes-Vosges</title>
-<meta name="description" content="Balades depuis le gîte Les Sorbiers : tourbière sur pilotis, forêt des Hauts, crêtes et raquettes en hiver, dans les Hautes-Vosges.">
-<meta property="og:title" content="Alentours — Les Sorbiers, Hautes-Vosges">
-<meta property="og:description" content="Balades depuis le gîte Les Sorbiers : tourbière sur pilotis, forêt des Hauts, crêtes et raquettes en hiver, dans les Hautes-Vosges.">
+<title>Alentours et accès — Les Sorbiers, Hautes-Vosges</title>
+<meta name="description" content="Carte interactive des balades depuis le gîte Les Sorbiers (tourbière, forêt des Hauts, crêtes, col du Feing) et itinéraire d'accès en voiture ou en train.">
+<meta property="og:title" content="Alentours et accès — Les Sorbiers, Hautes-Vosges">
+<meta property="og:description" content="Carte interactive des balades depuis le gîte Les Sorbiers (tourbière, forêt des Hauts, crêtes, col du Feing) et itinéraire d'accès en voiture ou en train.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1753143396657-1de109c3ab8c?auto=format&fit=crop&w=1200&q=78">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='19' r='6' fill='%23C99A6B'/%3E%3Ccircle cx='21' cy='21' r='6' fill='%23C99A6B' opacity='.8'/%3E%3Ccircle cx='16' cy='10' r='6' fill='%23C99A6B' opacity='.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="wrap top">
-  <nav aria-label="Navigation principale"><a href="la-ferme.html">La Ferme</a><a href="la-cabane.html">La Cabane</a><a href="alentours.html" aria-current="page">Alentours</a></nav>
+  <nav aria-label="Navigation principale"><a href="la-ferme.html">La Ferme</a><a href="la-cabane.html">La Cabane</a><div class="sub"><a href="alentours.html" aria-current="page">Alentours</a><div class="sub-menu"><a href="alentours.html#balades">Aux alentours</a><a href="alentours.html#acces">Comment s'y rendre</a></div></div></nav>
   <a class="logo" href="index.html">Les Sorbiers</a>
   <a class="cta lnk" href="reserver.html">Demander des dates</a>
   <button class="burger" aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
 </header>
 <main>
 
-<section style="padding-inline:40px"><figure style="height:min(60vh,560px)"><img src="https://images.unsplash.com/photo-1767601047601-beb016409dc0?auto=format&fit=crop&w=2000&q=78" alt="Sapinière dans le brouillard"><span class="cr">Jacob Padilla / Unsplash</span></figure><p class="soft it legend">La sapinière, derrière la grange</p></section>
-<section class="wrap band center" style="padding-bottom:60px">
+<section style="padding-inline:40px"><figure style="height:min(56vh,520px)"><img src="https://images.unsplash.com/photo-1767601047601-beb016409dc0?auto=format&fit=crop&w=2000&q=78" alt="Sapinière dans le brouillard"><span class="cr">Jacob Padilla / Unsplash</span></figure><p class="soft it legend">La sapinière, derrière la grange</p></section>
+<section class="wrap band center" style="padding-bottom:50px">
   <h1 class="d h1">Tout part de la cour.</h1>
   <p class="soft lead">Pas besoin de reprendre la voiture : quatre itinéraires commencent devant la porte. Les cartes papier sont dans le tiroir de l'entrée.</p>
+  <nav class="jump" aria-label="Sur cette page"><a href="#balades" class="btn btn-ghost">Aux alentours</a><a href="#acces" class="btn btn-ghost">Comment s'y rendre</a></nav>
 </section>
-<section class="wrap" style="padding-bottom:80px"><article class="walk"><figure><img src="https://images.unsplash.com/photo-1785229558118-e0fbbd6c33ab?auto=format&fit=crop&w=1600&q=78" alt="Le sentier sur pilotis de la tourbière" loading="lazy"><span class="cr">Margo Evardson / Unsplash</span></figure><div><p class="eyebrow soft">4 km aller-retour · facile</p><h2 class="d" style="font-size:40px;margin:0 0 12px">La tourbière du Feing</h2><p class="soft" style="margin:0">Un caillebotis traverse la tourbière jusqu'à un petit étang noir. Droséras et linaigrettes en juin, brume presque tous les matins d'automne.</p></div></article><article class="walk"><figure><img src="https://images.unsplash.com/photo-1732715510936-ee1986e7fadf?auto=format&fit=crop&w=1600&q=78" alt="Sous-bois moussu" loading="lazy"><span class="cr">Casper van Battum / Unsplash</span></figure><div><p class="eyebrow soft">6 km · boucle depuis la cour</p><h2 class="d" style="font-size:40px;margin:0 0 12px">La forêt des Hauts</h2><p class="soft" style="margin:0">Sous les grands sapins et les hêtres, un sentier balisé par des ronds jaunes. Les rochers couverts de mousse font le bonheur des enfants.</p></div></article><article class="walk"><figure><img src="https://images.unsplash.com/photo-1720951905173-1aa2ed3ad57c?auto=format&fit=crop&w=1600&q=78" alt="Vallée boisée depuis les crêtes" loading="lazy"><span class="cr">Miikka Luotio / Unsplash</span></figure><div><p class="eyebrow soft">18 km · soutenu</p><h2 class="d" style="font-size:40px;margin:0 0 12px">La grande boucle des crêtes</h2><p class="soft" style="margin:0">Montée régulière jusqu'aux chaumes, puis la ligne des crêtes : par temps clair, trois vallées et parfois les Alpes au loin.</p></div></article><article class="walk"><figure><img src="https://images.unsplash.com/photo-1633509246720-03360fbccd9d?auto=format&fit=crop&w=1600&q=78" alt="Arbres dans le brouillard" loading="lazy"><span class="cr">Fabien TWB / Unsplash</span></figure><div><p class="eyebrow soft">raquettes et ski de fond</p><h2 class="d" style="font-size:40px;margin:0 0 12px">L'hiver aux Sorbiers</h2><p class="soft" style="margin:0">Quand la neige tient, les traces partent de la porte. Raquettes à disposition dans la grange (deux paires adultes, une enfant).</p></div></article></section>
-<section style="background:var(--bg-2)">
-  <div class="wrap band-s g2">
-    <div><h2 class="d" style="font-size:32px;margin:0 0 12px">Venir aux Sorbiers</h2><p class="soft" style="margin:0">Gare la plus proche à 25 km (navette possible sur demande). En voiture, le dernier kilomètre est un chemin forestier praticable toute l'année ; en hiver, des pneus neige sont conseillés.</p></div>
-    <div><h2 class="d" style="font-size:32px;margin:0 0 12px">À 9 km, au village</h2><p class="soft" style="margin:0">Boulangerie, petite épicerie, fromagerie du marché le samedi matin, et une auberge où l'on mange la tarte aux myrtilles.</p></div>
+
+<section id="balades" class="wrap" style="padding-block:40px 30px">
+  <div class="map-head">
+    <h2 class="d h2" style="margin:0">Aux alentours</h2>
+    <p class="soft" style="margin:0">Cliquez sur la maison, puis sur une destination pour voir le chemin.</p>
   </div>
+  <div class="map-wrap">
+    <div id="map-balades" class="map" role="region" aria-label="Carte des balades au départ des Sorbiers"></div>
+    <ol class="routes" id="routes" aria-label="Itinéraires"></ol>
+  </div>
+  <p class="note" style="margin:12px 0 0">Tracés indicatifs — lieu fictif. Fond de carte © OpenStreetMap, © CARTO.</p>
+</section>
+
+<section class="wrap" style="padding-bottom:80px"><article class="walk" id="tourbiere"><figure><img src="https://images.unsplash.com/photo-1785229558118-e0fbbd6c33ab?auto=format&fit=crop&w=1600&q=78" alt="Le sentier sur pilotis de la tourbière" loading="lazy"><span class="cr">Margo Evardson / Unsplash</span></figure><div><p class="eyebrow soft">4 km aller-retour · 1 h 15 · facile</p><h2 class="d" style="font-size:40px;margin:0 0 12px">La tourbière du Feing</h2><p class="soft" style="margin:0">Un caillebotis traverse la tourbière jusqu'à un petit étang noir. Droséras et linaigrettes en juin, brume presque tous les matins d'automne.</p></div></article><article class="walk" id="foret"><figure><img src="https://images.unsplash.com/photo-1732715510936-ee1986e7fadf?auto=format&fit=crop&w=1600&q=78" alt="Sous-bois moussu" loading="lazy"><span class="cr">Casper van Battum / Unsplash</span></figure><div><p class="eyebrow soft">6 km en boucle · 2 h · facile</p><h2 class="d" style="font-size:40px;margin:0 0 12px">La forêt des Hauts</h2><p class="soft" style="margin:0">Sous les grands sapins et les hêtres, jusqu'au rocher Moussu. Un sentier balisé par des ronds jaunes ; les rochers couverts de mousse font le bonheur des enfants.</p></div></article><article class="walk" id="cretes"><figure><img src="https://images.unsplash.com/photo-1720951905173-1aa2ed3ad57c?auto=format&fit=crop&w=1600&q=78" alt="Vallée boisée depuis les crêtes" loading="lazy"><span class="cr">Miikka Luotio / Unsplash</span></figure><div><p class="eyebrow soft">18 km en boucle · 6 h · soutenu</p><h2 class="d" style="font-size:40px;margin:0 0 12px">La grande boucle des crêtes</h2><p class="soft" style="margin:0">Montée régulière jusqu'aux chaumes, puis la ligne des crêtes jusqu'au belvédère des Trois-Vallées : par temps clair, on voit parfois les Alpes.</p></div></article><article class="walk" id="col"><figure><img src="https://images.unsplash.com/photo-1633509246720-03360fbccd9d?auto=format&fit=crop&w=1600&q=78" alt="Arbres dans le brouillard" loading="lazy"><span class="cr">Fabien TWB / Unsplash</span></figure><div><p class="eyebrow soft">8 km aller-retour · 3 h · moyen</p><h2 class="d" style="font-size:40px;margin:0 0 12px">Le col du Feing, en raquettes</h2><p class="soft" style="margin:0">Quand la neige tient, les traces partent de la porte et montent au col à travers la forêt. Raquettes à disposition dans la grange (deux paires adultes, une enfant).</p></div></article></section>
+
+<section id="acces" style="background:var(--bg-2)">
+  <div class="wrap band">
+    <h2 class="d h2">Comment s'y rendre</h2>
+    <div class="access">
+      <div class="access-text">
+        <div class="step"><h3>En voiture</h3><p class="soft">Depuis le village du Valtin-sur-Feing, suivez la route des Hauts sur 8 km, puis le panneau « Les Sorbiers » sur la gauche. Le dernier kilomètre est un chemin forestier empierré, praticable toute l'année. Parking devant la grange.</p></div>
+        <div class="step"><h3>En train</h3><p class="soft">Gare la plus proche à 25 km. Prévenez-nous de votre heure d'arrivée : nous venons vous chercher (20 € l'aller).</p></div>
+        <div class="step"><h3>En hiver</h3><p class="soft">Pneus neige conseillés de décembre à mars. Si la neige est trop haute, garez-vous au parking du chemin : nous montons vos bagages.</p></div>
+        <div class="step"><h3>Adresse</h3><p class="soft" style="margin:0 0 14px">12 chemin du Haut-Feing, Hautes-Vosges (lieu fictif)<br>GPS : 48.0560, 6.9480</p>
+          <a class="lnk" href="https://www.openstreetmap.org/directions?route=%3B48.0560%2C6.9480" target="_blank" rel="noopener">Calculer mon itinéraire</a></div>
+      </div>
+      <div id="map-acces" class="map map-acces" role="region" aria-label="Carte d'accès aux Sorbiers"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band-s g2">
+  <div><h2 class="d" style="font-size:32px;margin:0 0 12px">À 9 km, au village</h2><p class="soft" style="margin:0">Boulangerie, petite épicerie, fromagerie du marché le samedi matin, et une auberge où l'on mange la tarte aux myrtilles.</p></div>
+  <div><h2 class="d" style="font-size:32px;margin:0 0 12px">Sur place</h2><p class="soft" style="margin:0">Cartes de randonnée, raquettes et jumelles dans la grange. Demandez-nous le coin à myrtilles : on le partage volontiers.</p></div>
 </section>
 
 </main>
@@ -58,6 +89,7 @@
   </div>
 </footer>
 <script src="assets/main.js"></script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/alentours.js"></script>
 </body>
 </html>
