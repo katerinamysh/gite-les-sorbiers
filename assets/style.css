@@ -167,7 +167,7 @@ html{scroll-padding-top:20px}
 
 /* Leaflet aux couleurs du site */
 .leaflet-container{font:15px/1.5 'Familjen Grotesk',system-ui,sans-serif;background:#141a17}
-.leaflet-tile-pane{filter:sepia(.45) hue-rotate(55deg) saturate(.55) brightness(1.08) contrast(1.05)}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.55) sepia(.35) hue-rotate(50deg) brightness(.78) contrast(1.15)}
 .leaflet-control-attribution{background:rgba(26,33,29,.8)!important;color:var(--soft)!important;font-size:11px}
 .leaflet-control-attribution a{color:var(--ink)!important}
 .leaflet-bar a{background:var(--bg-2)!important;color:var(--ink)!important;border-color:var(--line)!important}

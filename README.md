@@ -54,6 +54,17 @@ Chaque e-mail n'est envoyé qu'une fois (colonne « E-mail envoyé »). Les rés
 
 **Limites, à dire au client** : pas de paiement en ligne et pas de synchronisation automatique avec Booking ou Airbnb. Deux personnes peuvent demander les mêmes dates avant que le propriétaire ne confirme : c'est lui qui choisit. Google limite l'envoi à environ 100 e-mails par jour avec un compte gratuit, ce qui suffit largement pour un gîte.
 
+## Cartes (page Alentours)
+
+Deux cartes interactives faites avec [Leaflet](https://leafletjs.com) (gratuit) :
+
+- **Aux alentours** : la maison comme point de départ, quatre destinations numérotées. Un clic sur une destination (ou dans la liste à droite) affiche son chemin et un encadré avec photo, distance, durée et niveau.
+- **Comment s'y rendre** : la route depuis la gare et le village, puis le chemin forestier jusqu'à la maison.
+
+Les données (tracés, textes, photos) sont dans `assets/alentours.js`. Les tracés sont indicatifs : le lieu est fictif. Pour un vrai client, on peut tracer les chemins réels (par exemple exportés en GPX depuis une appli de randonnée).
+
+Le fond de carte vient d'OpenStreetMap, assombri en CSS pour suivre les couleurs du site (`.leaflet-tile-pane` dans `style.css`). C'est gratuit et sans clé, ce qui convient à un petit site. Pour un site avec beaucoup de visites, il vaut mieux passer à un fournisseur de tuiles avec une clé gratuite (MapTiler, Stadia Maps…), en changeant seulement l'adresse des tuiles dans `alentours.js`.
+
 ## Photos
 
 Toutes les photos viennent d'[Unsplash](https://unsplash.com) (licence Unsplash, gratuite, sans attribution obligatoire ; les auteurs sont tout de même crédités sur chaque image) :

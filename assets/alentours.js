@@ -1,5 +1,5 @@
 /* Page Alentours : carte des balades (au départ des Sorbiers) et carte d'accès.
-   Leaflet + fond de carte CARTO / OpenStreetMap, teinté en CSS aux couleurs du site.
+   Leaflet + fond de carte OpenStreetMap (gratuit, sans clé), assombri et teinté en CSS aux couleurs du site.
    Lieu fictif : les tracés sont indicatifs. */
 {
   if (!window.L) {
@@ -8,9 +8,9 @@
     const HOME = [48.0560, 6.9480];
     const PHOTO = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=70`;
 
-    const tiles = () => L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd', maxZoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'
+    const tiles = () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>'
     });
 
     const svgHouse = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>';
