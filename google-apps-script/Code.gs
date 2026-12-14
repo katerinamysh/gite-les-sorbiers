@@ -20,9 +20,10 @@ const NOM_GITE = 'Les Sorbiers';
 const FEUILLE = 'Demandes';
 const STATUTS = ['Nouvelle', 'Confirmée', 'Refusée', 'Bloquée'];
 const COLONNES = ['Reçue le', 'Statut', 'Logement', 'Arrivée', 'Départ', 'Nuits', 'Voyageurs',
-                  'Nom', 'E-mail', 'Téléphone', 'Message', 'Total estimé (€)', 'E-mail envoyé'];
+                  'Nom', 'E-mail', 'Téléphone', 'Message', 'Total estimé (€)', 'E-mail envoyé', 'Langue'];
 const C = Object.fromEntries(COLONNES.map((n, i) => [n, i + 1]));   // numéro de colonne par nom
 const LOGEMENTS = { ferme: 'La Ferme', cabane: 'La Cabane' };
+const LOGEMENTS_EN = { 'La Ferme': 'The Farmhouse', 'La Cabane': 'The Cabin' };   // pour les e-mails en anglais
 
 /** À lancer une fois à la main : crée la feuille, les en-têtes et la liste déroulante. */
 function installer() {
@@ -75,7 +76,7 @@ function doPost(e) {
     sh.appendRow([
       new Date(), 'Nouvelle', LOGEMENTS[d.logement], date(d.arrivee), date(d.depart),
       Number(d.nuits) || '', Number(d.voyageurs) || '', propre(d.nom), propre(d.email),
-      propre(d.telephone), propre(d.message), Number(d.total) || '', ''
+      propre(d.telephone), propre(d.message), Number(d.total) || '', '', d.langue === 'en' ? 'EN' : 'FR'
     ]);
     MailApp.sendEmail({
       to: PROPRIETAIRE_EMAIL,
@@ -86,12 +87,17 @@ function doPost(e) {
             `environ ${d.total} €).\n\nMessage : ${d.message || '—'}\n\n` +
             `Pour répondre : ouvrez le tableau et passez la ligne en « Confirmée » ou « Refusée ».\n${SpreadsheetApp.getActive().getUrl()}`
     });
+    const en = d.langue === 'en';
+    const nomL = en ? LOGEMENTS_EN[LOGEMENTS[d.logement]] : LOGEMENTS[d.logement];
     MailApp.sendEmail({
       to: d.email,
-      subject: `${NOM_GITE} — nous avons bien reçu votre demande`,
-      body: `Bonjour ${d.nom},\n\nMerci pour votre demande pour ${LOGEMENTS[d.logement]}, du ${fr(date(d.arrivee))} ` +
-            `au ${fr(date(d.depart))}. Nous vérifions et revenons vers vous sous 24 h pour confirmer.\n\n` +
-            `À bientôt aux Sorbiers,\n${NOM_GITE}`
+      subject: en ? `${NOM_GITE} — we have received your request` : `${NOM_GITE} — nous avons bien reçu votre demande`,
+      body: en
+        ? `Hello ${d.nom},\n\nThank you for your request for ${nomL}, from ${fr(date(d.arrivee))} to ${fr(date(d.depart))}. ` +
+          `We are checking and will get back to you within 24 hours to confirm.\n\nSee you soon at Les Sorbiers,\n${NOM_GITE}`
+        : `Bonjour ${d.nom},\n\nMerci pour votre demande pour ${nomL}, du ${fr(date(d.arrivee))} ` +
+          `au ${fr(date(d.depart))}. Nous vérifions et revenons vers vous sous 24 h pour confirmer.\n\n` +
+          `À bientôt aux Sorbiers,\n${NOM_GITE}`
     });
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
@@ -111,16 +117,29 @@ function quandStatutChange(e) {
   const dejaEnvoye = String(row[C['E-mail envoyé'] - 1]);
   const email = row[C['E-mail'] - 1];
   if (!email || dejaEnvoye.indexOf(statut) !== -1) return;
-  const quoi = `${row[C['Logement'] - 1]}, du ${fr(row[C['Arrivée'] - 1])} au ${fr(row[C['Départ'] - 1])}`;
+  const en = row[C['Langue'] - 1] === 'EN';
+  const logt = en ? (LOGEMENTS_EN[row[C['Logement'] - 1]] || row[C['Logement'] - 1]) : row[C['Logement'] - 1];
+  const quoi = en ? `${logt}, from ${fr(row[C['Arrivée'] - 1])} to ${fr(row[C['Départ'] - 1])}`
+                  : `${logt}, du ${fr(row[C['Arrivée'] - 1])} au ${fr(row[C['Départ'] - 1])}`;
+  const nom = row[C['Nom'] - 1];
+  const total = row[C['Total estimé (€)'] - 1];
   if (statut === 'Confirmée') {
-    MailApp.sendEmail({ to: email, replyTo: PROPRIETAIRE_EMAIL, subject: `${NOM_GITE} — votre séjour est confirmé`,
-      body: `Bonjour ${row[C['Nom'] - 1]},\n\nBonne nouvelle : votre séjour (${quoi}) est confirmé.\n` +
-            `Total estimé : ${row[C['Total estimé (€)'] - 1]} €, à régler sur place. Arrivée à partir de 16 h, départ avant 11 h.\n` +
-            `Nous vous enverrons l'itinéraire d'accès quelques jours avant.\n\nÀ bientôt,\n${NOM_GITE}` });
+    MailApp.sendEmail({ to: email, replyTo: PROPRIETAIRE_EMAIL,
+      subject: en ? `${NOM_GITE} — your stay is confirmed` : `${NOM_GITE} — votre séjour est confirmé`,
+      body: en
+        ? `Hello ${nom},\n\nGood news: your stay (${quoi}) is confirmed.\nEstimated total: €${total}, payable on site. ` +
+          `Check-in from 4 pm, check-out by 11 am.\nWe will send you directions a few days before.\n\nSee you soon,\n${NOM_GITE}`
+        : `Bonjour ${nom},\n\nBonne nouvelle : votre séjour (${quoi}) est confirmé.\n` +
+          `Total estimé : ${total} €, à régler sur place. Arrivée à partir de 16 h, départ avant 11 h.\n` +
+          `Nous vous enverrons l'itinéraire d'accès quelques jours avant.\n\nÀ bientôt,\n${NOM_GITE}` });
   } else if (statut === 'Refusée') {
-    MailApp.sendEmail({ to: email, replyTo: PROPRIETAIRE_EMAIL, subject: `${NOM_GITE} — votre demande`,
-      body: `Bonjour ${row[C['Nom'] - 1]},\n\nMerci pour votre demande (${quoi}). Malheureusement, ces dates ne sont plus ` +
-            `disponibles. N'hésitez pas à en choisir d'autres sur notre site.\n\nBien à vous,\n${NOM_GITE}` });
+    MailApp.sendEmail({ to: email, replyTo: PROPRIETAIRE_EMAIL,
+      subject: en ? `${NOM_GITE} — your request` : `${NOM_GITE} — votre demande`,
+      body: en
+        ? `Hello ${nom},\n\nThank you for your request (${quoi}). Unfortunately these dates are no longer available. ` +
+          `Feel free to choose others on our website.\n\nKind regards,\n${NOM_GITE}`
+        : `Bonjour ${nom},\n\nMerci pour votre demande (${quoi}). Malheureusement, ces dates ne sont plus ` +
+          `disponibles. N'hésitez pas à en choisir d'autres sur notre site.\n\nBien à vous,\n${NOM_GITE}` });
   } else return;
   sh.getRange(r.getRow(), C['E-mail envoyé']).setValue((dejaEnvoye ? dejaEnvoye + ', ' : '') + statut + ' ' + fr(new Date()));
 }

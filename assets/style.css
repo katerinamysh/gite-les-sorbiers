@@ -57,6 +57,11 @@ a:hover figure img{transform:scale(1.025)}
 .top nav a[aria-current]{border-bottom:1px solid var(--acc)}
 .logo{font-family:'Libre Caslon Display',serif;font-size:30px;text-decoration:none;text-align:center}
 .top .cta{justify-self:end;font-size:15px}
+.tools{justify-self:end;display:flex;align-items:center;gap:26px}
+.lang{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.06em;color:var(--soft)}
+.lang a{text-decoration:none;padding:12px 2px;color:var(--soft)}
+.lang a:hover{color:var(--ink)}
+.lang [aria-current]{color:var(--ink);border-bottom:1px solid var(--acc);padding-bottom:2px}
 .burger{display:none;justify-self:end;background:none;border:1px solid var(--line);color:var(--ink);padding:10px 14px;cursor:pointer}
 
 /* Sections */
@@ -216,6 +221,8 @@ html{scroll-padding-top:20px}
   .top nav{display:none;grid-column:1/-1;flex-direction:column;gap:6px}
   .top nav.open{display:flex}
   .top .cta{display:none}
+  .tools{grid-row:1;grid-column:2;gap:16px}
+  .top nav{grid-row:2}
   .burger{display:block}
   .logo{text-align:left;grid-row:1}
   .g2,.g3,.split,.booking,.walk,.walk:nth-child(even),.foot .cols{grid-template-columns:1fr}

@@ -9,8 +9,8 @@ window.SORBIERS = {
 
   // Logements : prix par nuit, frais de ménage, capacité, séjour minimum.
   logements: {
-    ferme:  { nom: 'La Ferme',  prix: 145, menage: 60, max: 6, minNuits: 2 },
-    cabane: { nom: 'La Cabane', prix: 95,  menage: 35, max: 2, minNuits: 2 }
+    ferme:  { nom: 'La Ferme',  nomEn: 'The Farmhouse',  prix: 145, menage: 60, max: 6, minNuits: 2 },
+    cabane: { nom: 'La Cabane', nomEn: 'The Cabin', prix: 95,  menage: 35, max: 2, minNuits: 2 }
   },
 
   // Dates occupées d'exemple (mode démonstration uniquement).

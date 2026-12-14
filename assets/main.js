@@ -18,7 +18,7 @@
       e.preventDefault();
       const p = new URLSearchParams(new FormData(form));
       for (const [k, v] of [...p]) if (!v) p.delete(k);
-      location.href = 'reserver.html?' + p.toString();
+      location.href = (form.getAttribute('action') || 'reserver.html') + '?' + p.toString();
     });
   }
 

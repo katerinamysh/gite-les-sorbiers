@@ -13,12 +13,23 @@ Réalisé par **Katerina Myshkin** pour son portfolio. Il montre une formule « 
 | `alentours.html` | Balades depuis le gîte, accès, village |
 | `reserver.html` | Calendrier des disponibilités, estimation du prix, formulaire de demande |
 
+Le site existe aussi **en anglais**, dans le dossier `en/` : `index.html`, `farmhouse.html`, `cabin.html`, `surroundings.html`, `book.html`.
+
 Tout est en HTML, CSS et JavaScript simples : aucun outil à installer, le site fonctionne tel quel sur GitHub Pages.
 
 - `assets/style.css` : le style (couleurs en haut du fichier)
 - `assets/config.js` : **les réglages du client** — prix, ménage, capacité, séjour minimum, adresse du script Google
 - `assets/booking.js` : calendrier et envoi de la demande
 - `google-apps-script/Code.gs` : le script à coller dans Google Sheets
+
+## Deux langues (FR / EN)
+
+- Le sélecteur **FR / EN** en haut à droite mène à la même page dans l'autre langue.
+- Chaque page déclare sa version dans l'autre langue (`hreflang`), pour que Google montre la bonne langue selon le visiteur.
+- Les scripts (calendrier, messages du formulaire, cartes) lisent la langue de la page (`<html lang="en">`) : il n'y a qu'un seul fichier par script.
+- Les demandes envoyées depuis la version anglaise sont marquées **EN** dans la colonne « Langue » du tableau. Le client reçoit alors ses e-mails (accusé de réception, confirmation, refus) en anglais. Le propriétaire, lui, reçoit toujours ses notifications en français.
+
+> Si le tableau Google Sheets a été installé avant l'ajout de l'anglais : recoller `Code.gs`, relancer `installer` (la colonne « Langue » apparaît), puis *Déployer → Gérer les déploiements → Nouvelle version*.
 
 ## Réservations avec Google Sheets
 

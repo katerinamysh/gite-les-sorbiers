@@ -8,14 +8,46 @@
   const status = $('#cal-status');
   const err = $('#err');
 
+  // ---- langue de la page (fr par défaut) ----
+  const EN = document.documentElement.lang === 'en';
+  const LOC = EN ? 'en-GB' : 'fr-FR';
+  const T = EN ? {
+    demo: 'Availability (example)', fresh: 'Availability up to date',
+    down: 'Availability is unavailable right now: you can still send your request.',
+    booked: ', already booked', overlap: 'These dates overlap an existing booking.',
+    notFree: n => `These dates are not available for ${n}.`, pick: 'Choose an arrival date and a departure date.',
+    min: n => `The minimum stay is ${n} nights.`, max: (n, m) => `${n} sleeps up to ${m} guests.`,
+    name: 'Please enter your name.', email: 'Please enter a valid email address.', sending: 'Sending…', send: 'Send my request',
+    okReal: (n, a, b, e) => `Your request for ${n}, from ${a} to ${b}, has reached us. A confirmation email is on its way to ${e}.`,
+    okDemo: (n, a, b) => `Demo: the request for ${n}, from ${a} to ${b}, would have been added to the owner's Google Sheets table.`,
+    fail: "The request didn't go through. Please try again, or email us at contact@lessorbiers.fr.",
+    partly: 'Some of these dates are already booked: please choose others in the calendar.',
+    nights: (k, p) => `${k} night${k > 1 ? 's' : ''} × ${p}`, nightsL: 'Nights',
+    dow: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  } : {
+    demo: 'Disponibilités (exemple)', fresh: 'Disponibilités à jour',
+    down: 'Disponibilités indisponibles pour le moment : envoyez quand même votre demande.',
+    booked: ', déjà réservé', overlap: 'Ces dates chevauchent une réservation existante.',
+    notFree: n => `Ces dates ne sont pas libres pour ${n}.`, pick: "Choisissez une date d'arrivée et une date de départ.",
+    min: n => `Le séjour minimum est de ${n} nuits.`, max: (n, m) => `${n} accueille jusqu'à ${m} personnes.`,
+    name: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide.', sending: 'Envoi…', send: 'Envoyer ma demande',
+    okReal: (n, a, b, e) => `Votre demande pour ${n}, du ${a} au ${b}, nous est parvenue. Un e-mail de confirmation part vers ${e}.`,
+    okDemo: (n, a, b) => `Démonstration : la demande pour ${n}, du ${a} au ${b}, aurait été ajoutée au tableau Google Sheets du propriétaire.`,
+    fail: "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à contact@lessorbiers.fr.",
+    partly: "Ces dates ne sont pas toutes libres : choisissez-en d'autres dans le calendrier.",
+    nights: (k, p) => `${k} nuit${k > 1 ? 's' : ''} × ${p}`, nightsL: 'Nuits',
+    dow: ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
+  };
+  const nomOf = L => (EN && L.nomEn) ? L.nomEn : L.nom;
+
   // ---- dates en heure locale (jamais toISOString, qui passe en UTC) ----
   const pad = n => String(n).padStart(2, '0');
   const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const nightsBetween = (a, b) => Math.round((b - a) / 86400000);
-  const fmt = d => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' });
-  const euro = n => n.toLocaleString('fr-FR') + ' €';
+  const fmt = d => d.toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'long' });
+  const euro = n => EN ? '€' + n.toLocaleString(LOC) : n.toLocaleString(LOC) + ' €';
   const today = new Date(); today.setHours(0, 0, 0, 0);
 
   const state = {
@@ -40,16 +72,16 @@
     if (!cfg.scriptUrl) {
       $('#demo-note').hidden = false;
       fillBusy(cfg.demoOccupe);
-      status.textContent = 'Disponibilités (exemple)';
+      status.textContent = T.demo;
       return;
     }
     try {
       const res = await fetch(cfg.scriptUrl + '?action=occupe');
       const data = await res.json();
       fillBusy(Array.isArray(data.occupe) ? data.occupe : []);
-      status.textContent = 'Disponibilités à jour';
+      status.textContent = T.fresh;
     } catch (e) {
-      status.textContent = 'Disponibilités indisponibles pour le moment : envoyez quand même votre demande.';
+      status.textContent = T.down;
     }
   };
 
@@ -60,12 +92,12 @@
   };
 
   // ---- rendu du calendrier ----
-  const DOW = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
+  const DOW = T.dow;
   const renderMonth = (first) => {
     const wrap = document.createElement('div');
     wrap.className = 'month';
     const h = document.createElement('h3');
-    h.textContent = first.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    h.textContent = first.toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
     const grid = document.createElement('div');
     grid.className = 'grid7';
     for (const d of DOW) { const s = document.createElement('span'); s.className = 'dow'; s.textContent = d; grid.appendChild(s); }
@@ -89,7 +121,7 @@
       if (state.start && +d === +state.start) b.classList.add('start');
       if (state.end && +d === +state.end) b.classList.add('end');
       if (state.start && state.end && d > state.start && d < state.end) b.classList.add('in');
-      b.setAttribute('aria-label', fmt(d) + (busy ? ', déjà réservé' : ''));
+      b.setAttribute('aria-label', fmt(d) + (busy ? T.booked : ''));
       b.addEventListener('click', () => pick(d));
       grid.appendChild(b);
     }
@@ -113,7 +145,7 @@
     if (!state.start || state.end || d <= state.start) {
       state.start = d; state.end = null;
     } else if (!rangeFree(state.start, d)) {
-      err.textContent = 'Ces dates chevauchent une réservation existante.';
+      err.textContent = T.overlap;
       state.start = d; state.end = null;
     } else {
       state.end = d;
@@ -140,17 +172,17 @@
   // ---- récapitulatif ----
   const summary = () => {
     const L = cfg.logements[state.lg];
-    $('#sum-title').textContent = L.nom;
+    $('#sum-title').textContent = nomOf(L);
     $('#sum-in').textContent = state.start ? fmt(state.start) : '—';
     $('#sum-out').textContent = state.end ? fmt(state.end) : '—';
     if (state.start && state.end) {
       const n = nightsBetween(state.start, state.end);
-      $('#sum-nights-l').textContent = `${n} nuit${n > 1 ? 's' : ''} × ${euro(L.prix)}`;
+      $('#sum-nights-l').textContent = T.nights(n, euro(L.prix));
       $('#sum-nights').textContent = euro(n * L.prix);
       $('#sum-clean').textContent = euro(L.menage);
       $('#sum-total').textContent = euro(n * L.prix + L.menage);
     } else {
-      $('#sum-nights-l').textContent = 'Nuits';
+      $('#sum-nights-l').textContent = T.nightsL;
       ['#sum-nights', '#sum-clean', '#sum-total'].forEach(s => { $(s).textContent = '—'; });
     }
   };
@@ -164,7 +196,7 @@
     if (+form.voyageurs.value > cfg.logements[lg].max) form.voyageurs.value = cfg.logements[lg].max;
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lg === lg));
     if (state.start && state.end && !rangeFree(state.start, state.end)) {
-      err.textContent = `Ces dates ne sont pas libres pour ${cfg.logements[lg].nom}.`;
+      err.textContent = T.notFree(nomOf(cfg.logements[lg]));
       state.end = null; syncInputs();
     }
     render();
@@ -180,13 +212,13 @@
     const L = cfg.logements[state.lg];
     const f = form;
     if (f.site_web.value) return;                                  // piège à robots
-    if (!state.start || !state.end) { err.textContent = 'Choisissez une date d\'arrivée et une date de départ.'; return; }
+    if (!state.start || !state.end) { err.textContent = T.pick; return; }
     const n = nightsBetween(state.start, state.end);
-    if (n < L.minNuits) { err.textContent = `Le séjour minimum est de ${L.minNuits} nuits.`; return; }
-    if (!rangeFree(state.start, state.end)) { err.textContent = 'Ces dates chevauchent une réservation existante.'; return; }
-    if (+f.voyageurs.value < 1 || +f.voyageurs.value > L.max) { err.textContent = `${L.nom} accueille jusqu'à ${L.max} personnes.`; return; }
-    if (!f.nom.value.trim()) { err.textContent = 'Indiquez votre nom.'; f.nom.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { err.textContent = 'Indiquez une adresse e-mail valide.'; f.email.focus(); return; }
+    if (n < L.minNuits) { err.textContent = T.min(L.minNuits); return; }
+    if (!rangeFree(state.start, state.end)) { err.textContent = T.overlap; return; }
+    if (+f.voyageurs.value < 1 || +f.voyageurs.value > L.max) { err.textContent = T.max(nomOf(L), L.max); return; }
+    if (!f.nom.value.trim()) { err.textContent = T.name; f.nom.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { err.textContent = T.email; f.email.focus(); return; }
 
     const payload = {
       logement: state.lg,
@@ -199,25 +231,26 @@
       email: f.email.value.trim(),
       telephone: f.telephone.value.trim(),
       message: f.message.value.trim(),
-      total: n * L.prix + L.menage
+      total: n * L.prix + L.menage,
+      langue: EN ? 'en' : 'fr'
     };
 
     const btn = $('#send');
-    btn.disabled = true; btn.textContent = 'Envoi…';
+    btn.disabled = true; btn.textContent = T.sending;
     try {
       if (cfg.scriptUrl) {
         // text/plain évite la requête préalable CORS refusée par Apps Script
         await fetch(cfg.scriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-        $('#ok-text').textContent = `Votre demande pour ${L.nom}, du ${fmt(state.start)} au ${fmt(state.end)}, nous est parvenue. Un e-mail de confirmation part vers ${payload.email}.`;
+        $('#ok-text').textContent = T.okReal(nomOf(L), fmt(state.start), fmt(state.end), payload.email);
       } else {
-        $('#ok-text').textContent = `Démonstration : la demande pour ${L.nom}, du ${fmt(state.start)} au ${fmt(state.end)}, aurait été ajoutée au tableau Google Sheets du propriétaire.`;
+        $('#ok-text').textContent = T.okDemo(nomOf(L), fmt(state.start), fmt(state.end));
       }
       form.hidden = true;
       $('#ok').hidden = false;
       $('#ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (e2) {
-      err.textContent = 'L\'envoi n\'a pas abouti. Réessayez, ou écrivez-nous à contact@lessorbiers.fr.';
-      btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+      err.textContent = T.fail;
+      btn.disabled = false; btn.textContent = T.send;
     }
   });
 
@@ -232,7 +265,7 @@
       form.depart.value = q.get('depart') || '';
       fromInputs();
       if (state.start && state.end && !rangeFree(state.start, state.end)) {
-        err.textContent = 'Ces dates ne sont pas toutes libres : choisissez-en d\'autres dans le calendrier.';
+        err.textContent = T.partly;
         state.end = null; syncInputs(); render();
       }
     }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book — Les Sorbiers, cottages in the Vosges</title>
+<meta name="description" content="Choose your dates and send a booking request for The Farmhouse or The Cabin at Les Sorbiers. Reply within 24 hours, no online payment.">
+<link rel="canonical" href="https://katerinamysh.github.io/gite-les-sorbiers/en/book.html">
+<link rel="alternate" hreflang="fr" href="https://katerinamysh.github.io/gite-les-sorbiers/reserver.html">
+<link rel="alternate" hreflang="en" href="https://katerinamysh.github.io/gite-les-sorbiers/en/book.html">
+<link rel="alternate" hreflang="x-default" href="https://katerinamysh.github.io/gite-les-sorbiers/reserver.html">
+<meta property="og:title" content="Book — Les Sorbiers, cottages in the Vosges">
+<meta property="og:description" content="Choose your dates and send a booking request for The Farmhouse or The Cabin at Les Sorbiers. Reply within 24 hours, no online payment.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://images.unsplash.com/photo-1753143396657-1de109c3ab8c?auto=format&fit=crop&w=1200&q=78">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='19' r='6' fill='%23C99A6B'/%3E%3Ccircle cx='21' cy='21' r='6' fill='%23C99A6B' opacity='.8'/%3E%3Ccircle cx='16' cy='10' r='6' fill='%23C99A6B' opacity='.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css?v=7">
+</head>
+<body>
+<header class="wrap top">
+  <nav aria-label="Main navigation"><a href="farmhouse.html">The Farmhouse</a><a href="cabin.html">The Cabin</a><div class="sub"><a href="surroundings.html">Surroundings</a><div class="sub-menu"><a href="surroundings.html#walks">Walks nearby</a><a href="surroundings.html#getting-here">Getting here</a></div></div></nav>
+  <a class="logo" href="index.html">Les Sorbiers</a>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language"><a href="../reserver.html" hreflang="fr" lang="fr" title="Version française">FR</a><span aria-hidden="true">/</span><span aria-current="true">EN</span></div>
+    <a class="cta lnk" href="book.html" aria-current="page">Check availability</a>
+    <button class="burger" aria-expanded="false" aria-label="Open the menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<section class="wrap" style="padding-block:40px 30px">
+  <h1 class="d" style="font-size:58px;margin:0">Request your dates</h1>
+  <p class="soft" style="max-width:640px;margin:14px 0 0">Choose where you'd like to stay, then click your arrival day and your departure day. Your request comes straight to us; we confirm it by email within 24 hours. No online payment.</p>
+  <p class="note" id="demo-note" hidden style="margin-top:10px">Demo mode: booked dates are examples and no request is sent.</p>
+</section>
+
+<section class="wrap booking" style="padding-bottom:110px">
+  <div>
+    <div class="tabs" role="group" aria-label="Accommodation">
+      <button type="button" data-lg="ferme" aria-pressed="true">The Farmhouse · sleeps 6</button>
+      <button type="button" data-lg="cabane" aria-pressed="false">The Cabin · sleeps 2</button>
+    </div>
+    <div class="cal-head">
+      <button type="button" id="prev" aria-label="Previous months">←</button>
+      <span class="soft" id="cal-status" aria-live="polite">Loading availability…</span>
+      <button type="button" id="next" aria-label="Next months">→</button>
+    </div>
+    <div class="months" id="months"></div>
+    <div class="legend-cal"><span>Available</span><span class="l-busy">Already booked</span><span class="l-sel">Your stay</span></div>
+  </div>
+
+  <div>
+    <div class="summary" id="summary">
+      <p class="d" style="font-size:28px;margin:0 0 10px" id="sum-title">The Farmhouse</p>
+      <div class="row"><span class="soft">Arrival</span><span id="sum-in">—</span></div>
+      <div class="row"><span class="soft">Departure</span><span id="sum-out">—</span></div>
+      <div class="row"><span class="soft" id="sum-nights-l">Nights</span><span id="sum-nights">—</span></div>
+      <div class="row"><span class="soft">Cleaning</span><span id="sum-clean">—</span></div>
+      <div class="row total"><span>Estimated total</span><span id="sum-total">—</span></div>
+      <p class="note" style="margin:10px 0 0">Tourist tax extra, paid on site.</p>
+    </div>
+
+    <form class="form" id="booking-form" novalidate style="margin-top:30px">
+      <input type="hidden" name="logement" value="ferme">
+      <label>Arrival<input class="f" type="date" name="arrivee" required></label>
+      <label>Departure<input class="f" type="date" name="depart" required></label>
+      <label>Guests<input class="f" type="number" name="voyageurs" min="1" max="6" value="2" required></label>
+      <label>Phone<input class="f" type="tel" name="telephone" autocomplete="tel"></label>
+      <label class="full">Full name<input class="f" type="text" name="nom" autocomplete="name" required></label>
+      <label class="full">Email<input class="f" type="email" name="email" autocomplete="email" required></label>
+      <label class="full">A note for us (arrival time, dog, questions…)<textarea class="f" name="message" rows="3"></textarea></label>
+      <input type="text" name="site_web" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+      <p class="err full" id="err" role="alert"></p>
+      <button class="btn full" id="send">Send my request</button>
+    </form>
+    <div class="msg" id="ok" hidden role="status">
+      <p class="d" style="font-size:26px;margin:0 0 6px">Thank you, we've got it.</p>
+      <p class="soft" style="margin:0" id="ok-text">We'll reply within 24 hours to confirm your stay.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <p class="d" style="font-size:24px;color:var(--ink)">Les Sorbiers</p>
+      <p>Forest-edge cottages · Hamlet of Haut-Feing, Hautes-Vosges, France</p>
+      <p>Fictional place — sample website by Katerina Myshkin</p>
+    </div>
+    <div>
+      <p><a href="farmhouse.html">The Farmhouse</a></p>
+      <p><a href="cabin.html">The Cabin</a></p>
+      <p><a href="surroundings.html">Surroundings</a></p>
+      <p><a href="book.html">Book</a></p>
+    </div>
+    <div>
+      <p>contact@lessorbiers.fr</p>
+      <p>+33 3 00 00 00 00</p>
+      <p>Photos: Unsplash</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/main.js?v=7"></script>
+<script src="../assets/config.js?v=7"></script>
+<script src="../assets/booking.js?v=7"></script>
+</body>
+</html>
