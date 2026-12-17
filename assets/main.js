@@ -22,6 +22,12 @@
     });
   }
 
+  // hauteur réelle de l'en-tête, pour que la galerie d'accueil remplisse juste le premier écran (mobile)
+  const hdr = document.querySelector('header.top');
+  const setHdr = () => { if (hdr && !document.querySelector('.top nav.open')) document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 'px'); };
+  setHdr();
+  addEventListener('resize', setHdr);
+
   // Accueil, mobile : galerie des trois photos (glisser ou flèches)
   for (const trip of document.querySelectorAll('.trip')) {
     const track = trip.querySelector('.slides');
