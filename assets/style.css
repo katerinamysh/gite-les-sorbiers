@@ -243,13 +243,13 @@ input[type=date].f{cursor:pointer}
   .walk:nth-child(even) figure{order:0}
   /* Accueil : les 3 photos deviennent une galerie à faire glisser */
   /* premier écran = menu + galerie, exactement la hauteur de l'écran */
-  .trip{position:relative;padding-inline:0;display:flex;flex-direction:column;height:calc(100vh - var(--hdr,96px));height:calc(100svh - var(--hdr,96px));min-height:420px;padding-bottom:14px}
+  .trip{position:relative;padding-inline:0;display:flex;flex-direction:column;height:calc(100vh - var(--hdr,96px));height:calc(100svh - var(--hdr,96px));min-height:420px;--sp:clamp(28px,7vh,64px);padding-block:var(--sp);justify-content:center}
   .slides{flex:1;min-height:0;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .slides::-webkit-scrollbar{display:none}
   .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding-inline:20px;display:flex;flex-direction:column}
   .slide .legend{margin:10px 0 0;line-height:1.4}
   .trip figure{flex:1;min-height:0;height:auto}
-  .slide-nav{position:absolute;left:20px;right:20px;top:0;bottom:48px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  .slide-nav{position:absolute;left:20px;right:20px;top:var(--sp);bottom:calc(var(--sp) + 34px);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
   .slide-nav button{-webkit-tap-highlight-color:transparent;pointer-events:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .2s}
   .slide-nav button:disabled{opacity:0;pointer-events:none}
   .trip .cr{top:8px;bottom:auto}
