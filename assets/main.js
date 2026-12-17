@@ -22,6 +22,35 @@
     });
   }
 
+  // Accueil, mobile : galerie des trois photos (glisser ou flèches)
+  for (const trip of document.querySelectorAll('.trip')) {
+    const track = trip.querySelector('.slides');
+    const prev = trip.querySelector('.sl-prev');
+    const next = trip.querySelector('.sl-next');
+    const idx = trip.querySelector('.sl-i');
+    if (!track || !prev || !next) continue;
+    const slides = [...track.querySelectorAll('.slide')];
+    const current = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
+    const go = i => {
+      const n = Math.max(0, Math.min(slides.length - 1, i));
+      slides[n].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+    };
+    const update = () => {
+      const i = Math.max(0, Math.min(slides.length - 1, current()));
+      if (idx) idx.textContent = i + 1;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    update();
+  }
+
   const y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 }

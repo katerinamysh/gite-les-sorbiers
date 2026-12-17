@@ -75,6 +75,7 @@ a:hover figure img{transform:scale(1.025)}
 /* Triptyque d'entrée */
 .trip{padding-inline:40px}
 .trip figure{height:min(70vh,660px)}
+.slide-nav{display:none}
 
 /* Cadre de réservation (barre) */
 .frame{border:1px solid var(--line);padding:34px}
@@ -227,7 +228,17 @@ html{scroll-padding-top:20px}
   .logo{text-align:left;grid-row:1}
   .g2,.g3,.split,.booking,.walk,.walk:nth-child(even),.foot .cols{grid-template-columns:1fr}
   .walk:nth-child(even) figure{order:0}
-  .trip figure{height:52vh}
+  /* Accueil : les 3 photos deviennent une galerie à faire glisser */
+  .trip{position:relative;padding-inline:0}
+  .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:20px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
+  .slides::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+  .trip figure{height:min(62vh,520px)}
+  .slide-nav{position:absolute;left:20px;right:20px;top:calc(min(62vh,520px) - 52px);display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:0 10px;pointer-events:none}
+  .slide-nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(237,230,218,.35);background:rgba(26,33,29,.45);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .2s}
+  .slide-nav button:disabled{opacity:.25;cursor:default}
+  .sl-count{order:-1;margin-right:auto;font-size:12px;letter-spacing:.06em;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .trip .cr{top:8px;bottom:auto}
   .hero-page{grid-template-columns:1fr;grid-template-rows:none}
   .hero-page figure{height:260px}.hero-page figure:first-child{grid-row:auto;height:360px}
   .h1{font-size:clamp(38px,9vw,56px)}
