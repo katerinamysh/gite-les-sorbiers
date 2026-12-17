@@ -74,7 +74,11 @@ a:hover figure img{transform:scale(1.025)}
 
 /* Triptyque d'entrée */
 .trip{max-width:var(--wrap);margin-inline:auto;padding-inline:40px}
-.trip figure{height:min(70vh,660px)}
+.trip .slides{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:min(72vh,680px)}
+.trip .slide{display:flex;flex-direction:column;min-height:0}
+.trip .slide:first-child{grid-row:1 / span 2}
+.trip figure{flex:1;min-height:0}
+.trip .legend{margin:10px 0 0;line-height:1.4}
 .slide-nav{display:none}
 
 /* Cadre de réservation (barre) */
@@ -244,6 +248,7 @@ input[type=date].f{cursor:pointer}
   /* Accueil : les 3 photos deviennent une galerie à faire glisser */
   /* premier écran = menu + galerie, exactement la hauteur de l'écran */
   .trip{position:relative;padding-inline:0;display:flex;flex-direction:column;height:calc(100vh - var(--hdr,96px));height:calc(100svh - var(--hdr,96px));min-height:420px;--sp:clamp(28px,7vh,64px);padding-block:var(--sp);justify-content:center}
+  .trip .slides{height:auto}
   .slides{flex:1;min-height:0;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .slides::-webkit-scrollbar{display:none}
   .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding-inline:20px;display:flex;flex-direction:column}
