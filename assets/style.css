@@ -243,9 +243,9 @@ input[type=date].f{cursor:pointer}
   .walk:nth-child(even) figure{order:0}
   /* Accueil : les 3 photos deviennent une galerie à faire glisser */
   .trip{position:relative;padding-inline:0}
-  .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:20px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
+  .slides{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .slides::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+  .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding-inline:20px}
   .trip figure{height:min(62vh,520px)}
   .slide-nav{position:absolute;left:20px;right:20px;top:calc(min(62vh,520px) / 2 - 22px);display:flex;justify-content:space-between;pointer-events:none}
   .slide-nav button{-webkit-tap-highlight-color:transparent;pointer-events:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .2s}
