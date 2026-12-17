@@ -73,7 +73,7 @@ a:hover figure img{transform:scale(1.025)}
 .eyebrow{font-size:15px;margin:0 0 10px}
 
 /* Triptyque d'entrée */
-.trip{padding-inline:40px}
+.trip{max-width:var(--wrap);margin-inline:auto;padding-inline:40px}
 .trip figure{height:min(70vh,660px)}
 .slide-nav{display:none}
 
@@ -96,7 +96,7 @@ a:hover figure img{transform:scale(1.025)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
 
 /* Pages logement */
-.hero-page{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:300px 300px;gap:14px;padding-inline:40px}
+.hero-page{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:300px 300px;gap:14px;max-width:var(--wrap);margin-inline:auto;padding-inline:40px}
 .hero-page figure:first-child{grid-row:1/3}
 .split{display:grid;grid-template-columns:7fr 4fr;gap:70px;align-items:start}
 .list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
