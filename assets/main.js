@@ -27,7 +27,6 @@
     const track = trip.querySelector('.slides');
     const prev = trip.querySelector('.sl-prev');
     const next = trip.querySelector('.sl-next');
-    const idx = trip.querySelector('.sl-i');
     if (!track || !prev || !next) continue;
     const slides = [...track.querySelectorAll('.slide')];
     const current = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
@@ -37,7 +36,6 @@
     };
     const update = () => {
       const i = Math.max(0, Math.min(slides.length - 1, current()));
-      if (idx) idx.textContent = i + 1;
       prev.disabled = i === 0;
       next.disabled = i === slides.length - 1;
     };
