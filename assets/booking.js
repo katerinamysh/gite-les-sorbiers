@@ -20,7 +20,7 @@
     name: 'Please enter your name.', email: 'Please enter a valid email address.', sending: 'Sending…', send: 'Send my request',
     okReal: (n, a, b, e) => `Your request for ${n}, from ${a} to ${b}, has reached us. A confirmation email is on its way to ${e}.`,
     okDemo: (n, a, b) => `Demo: the request for ${n}, from ${a} to ${b}, would have been added to the owner's Google Sheets table.`,
-    fail: "The request didn't go through. Please try again, or email us at contact@lessorbiers.fr.",
+    fail: "The request didn't go through. Please try again, or email us at cxxxxxx@xxxxxxxxxx.fr.",
     partly: 'Some of these dates are already booked: please choose others in the calendar.',
     nights: (k, p) => `${k} night${k > 1 ? 's' : ''} × ${p}`, nightsL: 'Nights',
     dow: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -33,7 +33,7 @@
     name: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide.', sending: 'Envoi…', send: 'Envoyer ma demande',
     okReal: (n, a, b, e) => `Votre demande pour ${n}, du ${a} au ${b}, nous est parvenue. Un e-mail de confirmation part vers ${e}.`,
     okDemo: (n, a, b) => `Démonstration : la demande pour ${n}, du ${a} au ${b}, aurait été ajoutée au tableau Google Sheets du propriétaire.`,
-    fail: "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à contact@lessorbiers.fr.",
+    fail: "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à cxxxxxx@xxxxxxxxxx.fr.",
     partly: "Ces dates ne sont pas toutes libres : choisissez-en d'autres dans le calendrier.",
     nights: (k, p) => `${k} nuit${k > 1 ? 's' : ''} × ${p}`, nightsL: 'Nuits',
     dow: ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']
@@ -96,7 +96,7 @@
   const renderMonth = (first) => {
     const wrap = document.createElement('div');
     wrap.className = 'month';
-    const h = document.createElement('h3');
+    const h = document.createElement('h2');
     h.textContent = first.toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
     const grid = document.createElement('div');
     grid.className = 'grid7';

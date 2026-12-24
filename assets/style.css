@@ -11,6 +11,13 @@
   font-display:swap;
 }
 
+/* Autres polices, hébergées avec le site : aucune requête vers Google Fonts */
+@font-face{font-family:'Libre Caslon Display';src:url('fonts/libre-caslon-display-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Libre Caslon Text';src:url('fonts/libre-caslon-text-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Familjen Grotesk';src:url('fonts/familjen-grotesk-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Familjen Grotesk';src:url('fonts/familjen-grotesk-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Familjen Grotesk';src:url('fonts/familjen-grotesk-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
 :root{
   --bg:#1A211D;
   --bg-2:#212A25;
@@ -120,7 +127,7 @@ a:hover figure img{transform:scale(1.025)}
 .cal-head button{background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;cursor:pointer}
 .cal-head button:disabled{opacity:.3;cursor:default}
 .months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
-.month h3{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:24px;margin:0 0 10px;text-transform:capitalize}
+.month h2{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:24px;line-height:1.2;margin:0 0 10px;text-transform:capitalize}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .dow{font-size:12px;color:var(--soft);text-align:center;padding:4px 0}
 .day{aspect-ratio:1;border:0;background:var(--bg-2);color:var(--ink);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:40px}
@@ -277,3 +284,12 @@ input[type=date].f{cursor:pointer}
   .sub-menu{position:static;display:flex;border:0;background:none;padding:0 0 0 14px;min-width:0}
   .sub-menu a{padding:6px 0!important}
 }
+
+/* Cartes : chargées seulement après accord du visiteur */
+.map-consent{height:100%;display:grid;place-items:center;padding:24px;background:#141a17}
+.map-consent>div{max-width:380px;display:grid;gap:12px;padding:24px 26px;border:1px solid var(--line);background:var(--bg)}
+.map-consent h3{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:24px;margin:0}
+.map-consent p{margin:0;font-size:15px;color:#ADA699}
+.map-consent .btn{justify-self:start}
+.map-consent label{display:flex;gap:8px;align-items:center;font-size:13px;color:#ADA699;cursor:pointer}
+.map-consent input{margin:0;width:auto}

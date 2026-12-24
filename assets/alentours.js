@@ -4,6 +4,10 @@
 {
   const EN = document.documentElement.lang === 'en';
   const t = (fr, en) => EN ? en : fr;     // texte selon la langue de la page
+  const KEY = 'sorbiers-cartes';
+  /* Les fonds de carte viennent d'OpenStreetMap : rien n'est chargé tant que le visiteur ne l'a pas accepté. */
+  const initMaps = () => {
+  document.querySelectorAll('.map').forEach(m => { m.innerHTML = ''; });
   if (!window.L) {
     document.querySelectorAll('.map').forEach(m => { m.innerHTML = '<p style="padding:24px;color:#ADA699">' + t("La carte n'a pas pu se charger.", "The map couldn't load.") + '</p>'; });
   } else {
@@ -127,5 +131,22 @@
     home2.bindPopup('<div class="pop"><div class="pb"><h3>Les Sorbiers</h3><p style="margin:0">' + t('12 chemin du Haut-Feing. Parking devant la grange.', '12 chemin du Haut-Feing. Parking in front of the barn.') + '</p></div></div>');
     home2.bindTooltip('Les Sorbiers', { permanent: true, direction: 'right', offset: [26, 0], className: 'label-home' });
     m2.fitBounds(road.getBounds().extend(HOME), { paddingTopLeft: [40, 40], paddingBottomRight: [130, 40] });
+  }
+  };
+  let ok = false; try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (ok) initMaps();
+  else {
+    document.querySelectorAll('.map').forEach(m => {
+      m.innerHTML = `<div class="map-consent"><div>
+        <h3>${t('Carte interactive', 'Interactive map')}</h3>
+        <p>${t("Le fond de carte est fourni par OpenStreetMap. En l'affichant, votre adresse IP est transmise à ses serveurs.", 'The base map is provided by OpenStreetMap. Showing it sends your IP address to its servers.')}</p>
+        <button type="button" class="btn">${t('Afficher les cartes', 'Show the maps')}</button>
+        <label><input type="checkbox"> ${t('Toujours afficher sur ce site', 'Always show on this site')}</label>
+      </div></div>`;
+      m.querySelector('button').addEventListener('click', () => {
+        if (m.querySelector('input').checked) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+        initMaps();
+      });
+    });
   }
 }
